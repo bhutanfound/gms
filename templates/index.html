@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+{% block content %}
+  <section class="hero">
+    <div>
+      <h2>Welcome, {{ user.full_name }}</h2>
+      <p>Use the dashboard to navigate programs, opportunities, applications, and awards.</p>
+    </div>
+    <div class="stat-grid">
+      <div>
+        <h3>{{ programs|length }}</h3>
+        <p>Programs</p>
+      </div>
+      <div>
+        <h3>{{ opportunities|length }}</h3>
+        <p>Opportunities</p>
+      </div>
+      <div>
+        <h3>{{ applications|length }}</h3>
+        <p>Recent applications</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Recent Applications</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Opportunity</th>
+          <th>Status</th>
+          <th>Submitted</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for app in applications %}
+          <tr>
+            <td>#{{ app.id }}</td>
+            <td>{{ app.opportunity_name }}</td>
+            <td><span class="badge">{{ app.status }}</span></td>
+            <td>{{ app.submitted_at or "Draft" }}</td>
+            <td><a href="{{ url_for('application_detail', application_id=app.id) }}">View</a></td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="5">No applications yet.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+{% endblock %}

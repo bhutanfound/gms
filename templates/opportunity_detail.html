@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+{% block content %}
+  <section class="card">
+    <h2>{{ opportunity.name }}</h2>
+    <p>{{ opportunity.eligibility_summary }}</p>
+    <div class="meta">
+      <span>Status: <strong>{{ opportunity.status }}</strong></span>
+      <span>Publish window: {{ opportunity.publish_start }} → {{ opportunity.publish_end }}</span>
+    </div>
+    {% if opportunity.status != "published" %}
+      <form method="post" action="{{ url_for('publish_opportunity', opportunity_id=opportunity.id) }}">
+        <button type="submit">Publish opportunity</button>
+      </form>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h3>Applications</h3>
+    <a class="button-outline" href="{{ url_for('apply', opportunity_id=opportunity.id) }}">Start application</a>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Applicant</th>
+          <th>Status</th>
+          <th>Created</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for application in applications %}
+          <tr>
+            <td>#{{ application.id }}</td>
+            <td>{{ application.applicant_name }}</td>
+            <td><span class="badge">{{ application.status }}</span></td>
+            <td>{{ application.created_at }}</td>
+            <td><a href="{{ url_for('application_detail', application_id=application.id) }}">View</a></td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="5">No applications yet.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+{% endblock %}
