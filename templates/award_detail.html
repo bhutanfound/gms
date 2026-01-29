@@ -1,0 +1,118 @@
+{% extends "layout.html" %}
+{% block content %}
+  <section class="card">
+    <h2>Award #{{ award.id }}</h2>
+    <p>Application: <a href="{{ url_for('application_detail', application_id=award.application_id) }}">#{{ award.application_id }}</a></p>
+    <div class="meta">
+      <span>Status: <strong>{{ award.status }}</strong></span>
+      <span>Total amount: {{ award.total_amount or "TBD" }}</span>
+    </div>
+    <form method="post" action="{{ url_for('update_award_status', award_id=award.id) }}" class="form-grid">
+      <select name="status">
+        <option value="drafting">drafting</option>
+        <option value="active">active</option>
+        <option value="closed">closed</option>
+        <option value="terminated">terminated</option>
+      </select>
+      <button type="submit">Update status</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h3>Agreements</h3>
+    <form method="post" action="{{ url_for('create_agreement', award_id=award.id) }}" class="form-grid">
+      <input name="template_name" placeholder="Template name" />
+      <button type="submit">Create agreement</button>
+    </form>
+    <ul>
+      {% for agreement in agreements %}
+        <li>
+          {{ agreement.template_name or "Agreement" }} — <span class="badge">{{ agreement.status }}</span>
+          <form method="post" action="{{ url_for('update_agreement_status', agreement_id=agreement.id) }}" class="inline-form">
+            <select name="status">
+              <option value="draft">draft</option>
+              <option value="sent">sent</option>
+              <option value="signed">signed</option>
+              <option value="countersigned">countersigned</option>
+            </select>
+            <button type="submit">Update</button>
+          </form>
+        </li>
+      {% else %}
+        <li>No agreements yet.</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="card">
+    <h3>Conditions</h3>
+    <form method="post" action="{{ url_for('add_condition', award_id=award.id) }}" class="form-grid">
+      <input name="description" placeholder="Condition description" />
+      <button type="submit">Add condition</button>
+    </form>
+    <ul>
+      {% for condition in conditions %}
+        <li>
+          {{ condition.description }} — <span class="badge">{{ condition.status }}</span>
+          {% if condition.status != "cleared" %}
+            <form method="post" action="{{ url_for('clear_condition', condition_id=condition.id) }}" class="inline-form">
+              <button type="submit">Mark cleared</button>
+            </form>
+          {% endif %}
+        </li>
+      {% else %}
+        <li>No conditions.</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="card">
+    <h3>Tranches & disbursements</h3>
+    <form method="post" action="{{ url_for('add_tranche', award_id=award.id) }}" class="form-grid">
+      <input name="name" placeholder="Tranche name" />
+      <input name="amount" placeholder="Amount" type="number" step="0.01" />
+      <input name="due_date" placeholder="Due date (YYYY-MM-DD)" />
+      <button type="submit">Add tranche</button>
+    </form>
+    <ul>
+      {% for tranche in tranches %}
+        <li>
+          {{ tranche.name }} — {{ tranche.amount }} — <span class="badge">{{ tranche.status }}</span>
+          <form method="post" action="{{ url_for('disburse', tranche_id=tranche.id) }}" class="inline-form">
+            <button type="submit">Request disbursement</button>
+          </form>
+        </li>
+      {% else %}
+        <li>No tranches yet.</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="card">
+    <h3>Reports</h3>
+    <form method="post" action="{{ url_for('create_report', award_id=award.id) }}" class="form-grid">
+      <input name="title" placeholder="Report title" />
+      <input name="due_at" placeholder="Due date (YYYY-MM-DD)" />
+      <button type="submit">Schedule report</button>
+    </form>
+    <ul>
+      {% for report in reports %}
+        <li>
+          {{ report.title }} — <span class="badge">{{ report.status }}</span>
+          <form method="post" action="{{ url_for('submit_report', report_id=report.id) }}" class="inline-form">
+            <button type="submit">Submit</button>
+          </form>
+          <form method="post" action="{{ url_for('review_report', report_id=report.id) }}" class="inline-form">
+            <select name="status">
+              <option value="approved">approved</option>
+              <option value="changes_requested">changes_requested</option>
+            </select>
+            <button type="submit">Review</button>
+          </form>
+        </li>
+      {% else %}
+        <li>No reports scheduled.</li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}

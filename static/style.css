@@ -1,0 +1,167 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  margin: 0;
+  background: #f4f6fb;
+  color: #1f2a44;
+}
+
+a {
+  color: #0b5ed7;
+  text-decoration: none;
+}
+
+.app-header {
+  background: #112d4e;
+  color: #fff;
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.app-header h1 {
+  margin: 0 0 0.3rem;
+}
+
+.app-header nav {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.container {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(17, 45, 78, 0.08);
+  margin-bottom: 1.5rem;
+}
+
+.hero {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1.5fr 1fr;
+  margin-bottom: 1.5rem;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+}
+
+.stat-grid div {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.form-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  margin-bottom: 1rem;
+}
+
+input,
+textarea,
+select {
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #c8d4e3;
+  font-size: 0.95rem;
+}
+
+button {
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  border: none;
+  background: #0b5ed7;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.button-outline {
+  border: 1px solid #0b5ed7;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  color: #0b5ed7;
+  background: #fff;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #e1e7f0;
+  text-align: left;
+}
+
+.badge {
+  background: #e7f0ff;
+  color: #0b5ed7;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.meta {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin: 0.5rem 0 1rem;
+}
+
+.flash {
+  margin-bottom: 1rem;
+}
+
+.flash-success {
+  background: #d1f5e0;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+}
+
+.flash-error {
+  background: #ffe0e0;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+}
+
+.inline-form {
+  display: inline-flex;
+  gap: 0.5rem;
+  margin-left: 0.5rem;
+}
+
+.login-page {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  background: #112d4e;
+}
+
+.login-card {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  width: min(420px, 90vw);
+  text-align: center;
+}

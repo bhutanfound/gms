@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+{% block content %}
+  <section class="card">
+    <h2>Programs</h2>
+    <form method="post" class="form-grid">
+      <input name="name" placeholder="Program name" required />
+      <input name="description" placeholder="Description" />
+      <button type="submit">Create Program</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for program in programs %}
+          <tr>
+            <td>{{ program.name }}</td>
+            <td>{{ program.description }}</td>
+            <td><a href="{{ url_for('program_detail', program_id=program.id) }}">View</a></td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="3">No programs available.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+{% endblock %}

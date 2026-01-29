@@ -1,0 +1,92 @@
+{% extends "layout.html" %}
+{% block content %}
+  <section class="card">
+    <h2>Application #{{ application.id }}</h2>
+    <p><strong>{{ application.project_title }}</strong> — {{ application.summary }}</p>
+    <div class="meta">
+      <span>Opportunity: {{ application.opportunity_name }}</span>
+      <span>Applicant: {{ application.applicant_name }}</span>
+      <span>Status: <strong>{{ application.status }}</strong></span>
+    </div>
+    {% if application.status == "draft" %}
+      <form method="post" action="{{ url_for('submit_application', application_id=application.id) }}">
+        <button type="submit">Submit application</button>
+      </form>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h3>Documents</h3>
+    <form method="post" action="{{ url_for('upload_document', application_id=application.id) }}" enctype="multipart/form-data">
+      <input type="file" name="document" />
+      <button type="submit">Upload</button>
+    </form>
+    <ul>
+      {% for document in documents %}
+        <li>
+          <a href="{{ url_for('download_document', document_id=document.id) }}">{{ document.filename }}</a>
+          <span class="badge">{{ document.virus_scan_status }}</span>
+        </li>
+      {% else %}
+        <li>No documents uploaded.</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="card">
+    <h3>Review assignments</h3>
+    <form method="post" action="{{ url_for('assign_reviewer', application_id=application.id) }}" class="form-grid">
+      <input name="reviewer_id" placeholder="Reviewer user ID" />
+      <button type="submit">Assign reviewer</button>
+    </form>
+    <ul>
+      {% for assignment in assignments %}
+        <li>{{ assignment.reviewer_name }} — {{ assignment.status }}</li>
+      {% else %}
+        <li>No reviewers assigned.</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="card">
+    <h3>Review scoring</h3>
+    <form method="post" action="{{ url_for('submit_review', application_id=application.id) }}" class="form-grid">
+      <input name="total_score" placeholder="Score (0-100)" />
+      <textarea name="notes" placeholder="Reviewer notes" rows="3"></textarea>
+      <button type="submit">Submit review</button>
+    </form>
+    <ul>
+      {% for review in reviews %}
+        <li>{{ review.reviewer_name }} — {{ review.total_score }} pts — {{ review.notes }}</li>
+      {% else %}
+        <li>No reviews yet.</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="card">
+    <h3>Decision</h3>
+    {% if decision %}
+      <p><strong>{{ decision.decision }}</strong> by {{ decision.decided_by_name }} — {{ decision.rationale }}</p>
+    {% else %}
+      <form method="post" action="{{ url_for('capture_decision', application_id=application.id) }}" class="form-grid">
+        <select name="decision">
+          <option value="approved">Approve</option>
+          <option value="declined">Decline</option>
+        </select>
+        <input name="rationale" placeholder="Rationale" />
+        <button type="submit">Capture decision</button>
+      </form>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h3>Award</h3>
+    <form method="post" action="{{ url_for('create_award', application_id=application.id) }}" class="form-grid">
+      <input name="total_amount" placeholder="Total award amount" type="number" step="0.01" />
+      <input name="start_date" placeholder="Start date (YYYY-MM-DD)" />
+      <input name="end_date" placeholder="End date (YYYY-MM-DD)" />
+      <button type="submit">Generate award</button>
+    </form>
+  </section>
+{% endblock %}

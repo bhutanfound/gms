@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% block content %}
+  <section class="card">
+    <h2>Audit events</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Actor</th>
+          <th>Action</th>
+          <th>Entity</th>
+          <th>Payload</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for event in events %}
+          <tr>
+            <td>{{ event.occurred_at }}</td>
+            <td>{{ event.actor_name or "system" }}</td>
+            <td>{{ event.action }}</td>
+            <td>{{ event.entity_type }} #{{ event.entity_id }}</td>
+            <td>{{ event.payload }}</td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="5">No events recorded.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+{% endblock %}

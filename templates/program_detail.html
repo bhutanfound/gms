@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+{% block content %}
+  <section class="card">
+    <h2>{{ program.name }}</h2>
+    <p>{{ program.description }}</p>
+  </section>
+
+  <section class="card">
+    <h3>Create opportunity</h3>
+    <form method="post" action="{{ url_for('create_opportunity', program_id=program.id) }}" class="form-grid">
+      <input name="name" placeholder="Opportunity name" required />
+      <input name="eligibility_summary" placeholder="Eligibility summary" />
+      <input name="publish_start" placeholder="Publish start (YYYY-MM-DD)" />
+      <input name="publish_end" placeholder="Publish end (YYYY-MM-DD)" />
+      <button type="submit">Create</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h3>Opportunities</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Status</th>
+          <th>Publish window</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for opportunity in opportunities %}
+          <tr>
+            <td>{{ opportunity.name }}</td>
+            <td><span class="badge">{{ opportunity.status }}</span></td>
+            <td>{{ opportunity.publish_start }} → {{ opportunity.publish_end }}</td>
+            <td><a href="{{ url_for('opportunity_detail', opportunity_id=opportunity.id) }}">View</a></td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="4">No opportunities yet.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block content %}
+  <section class="card">
+    <h2>Users</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Username</th>
+          <th>Role</th>
+          <th>Program</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for user in users %}
+          <tr>
+            <td>{{ user.full_name }}</td>
+            <td>{{ user.username }}</td>
+            <td><span class="badge">{{ user.role }}</span></td>
+            <td>{{ user.program_name or "All programs" }}</td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="4">No users available.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+{% endblock %}
